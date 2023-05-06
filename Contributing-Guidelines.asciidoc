@@ -1,0 +1,20 @@
+# Contributing Guidelines
+
+This is a draft.
+
+- Use short, functional descriptions that can be understood without needing to know jargon or memes.
+
+## Commit Discipline
+
+- Use `git commit --amend` if you need to change something to the last commit you made, assuming you haven't pushed your changes yet.
+- Use fixup commits to change any commits before the last.
+- Use `git rebase -i` to compile your fixup commits or even drop commits you didn't need to make.
+
+.Further reading
+. https://drewdevault.com/2019/02/25/Using-git-with-discipline.html
+. https://zulip.readthedocs.io/en/latest/contributing/commit-discipline.html
+
+## Division of Upstream
+
+Where possible, put all code, textures, and other resources into their respective `Nyanotrasen/` directories to help avoid merge conflicts.
+A new entity or sprite shouldn't go in the base directories unless it is absolutely necessary, which it is in some edge cases, due to how certain features are programmed (bar signs are an example).

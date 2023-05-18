@@ -16,3 +16,21 @@ This is a draft.
 
 Where possible, put all code, textures, and other resources into their respective `Nyanotrasen/` directories to help avoid merge conflicts.
 A new entity or sprite shouldn't go in the base directories unless it is absolutely necessary, which it is in some edge cases, due to how certain features are programmed (bar signs are an example).
+
+### Changing Upstream Code
+
+There will be times when it is unavoidable that we must alter an upstream system, such as with melee combat not aligning to our designs. In these situations, it is necessary to outline what you are changing, where, and why. Here is an example from the EventManagerSystem:
+
+```csharp
+        // Begin Nyano-code: check for glimmer events.
+        // This could not be cleanly done anywhere else.
+        if (prototype.TryGetComponent<GlimmerEventComponent>(out var glimmerEvent) &&
+            (_glimmerSystem.Glimmer < glimmerEvent.MinimumGlimmer ||
+            _glimmerSystem.Glimmer > glimmerEvent.MaximumGlimmer))
+        {
+            return false;
+        }
+        // End Nyano-code.
+```
+
+Follow the format exactly with one opening line beginning with `Begin Nyano-code` and one closing line with `End Nyano-code`. This makes it easy to grep for what exactly differs between our repo and theirs, and the explanation helps understand at a glance what is happening.
